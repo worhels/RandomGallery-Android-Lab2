@@ -29,7 +29,6 @@ public final class GalleryApplication extends Application {
         galleryStorage = new GalleryStorageImpl(this);
         galleryClient = new RandomGalleryClient(new PicsumGallerySource(galleryId), galleryStorage);
         syncState = new SyncState();
-        NotificationHelper.ensureChannel(this);
     }
 
     public GalleryStorageImpl getGalleryStorage() {

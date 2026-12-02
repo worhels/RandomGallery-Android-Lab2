@@ -1,30 +1,32 @@
 package ua.cn.stu.randomgallery.app;
 
-import android.Manifest;
-import android.content.pm.PackageManager;
-import android.os.Build;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.fragment.app.FragmentManager;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import com.google.android.material.snackbar.Snackbar;
+import ua.cn.stu.randomgallery.RandomGalleryClient;
 
 public final class MainActivity extends AppCompatActivity implements GalleryNavigation {
-    private static final int NOTIFICATION_PERMISSION_REQUEST = 1401;
-    private boolean notificationPermissionRequestInFlight;
+    private static final String TAG = "GalleryTasks";
+
+    private TaskManagerFragment taskManager;
+    private TaskResultsFragment taskResults;
+    private TaskListener<Boolean> checkListener;
+    private TaskListener<Boolean> syncListener;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
         setContentView(R.layout.activity_main);
         View root = findViewById(R.id.main_root);
+        WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
         ViewCompat.setOnApplyWindowInsetsListener(root, (view, insets) -> {
             Insets safe = insets.getInsets(
                     WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
@@ -32,13 +34,38 @@ public final class MainActivity extends AppCompatActivity implements GalleryNavi
             return insets;
         });
 
+        FragmentManager fragmentManager = getSupportFragmentManager();
         if (savedInstanceState == null) {
-            getSupportFragmentManager().beginTransaction()
+            taskManager = new TaskManagerFragment();
+            taskResults = new TaskResultsFragment();
+            fragmentManager.beginTransaction()
                     .replace(R.id.fragment_container, new GalleryFragment())
-                    .commit();
-            root.post(this::requestNotificationPermission);
-            ActionsHandlerService.startCheck(this);
+                    .add(taskManager, TaskManagerFragment.TAG)
+                    .add(taskResults, TaskResultsFragment.TAG)
+                    .commitNow();
+            startUpdateCheck();
+        } else {
+            taskManager = (TaskManagerFragment) fragmentManager
+                    .findFragmentByTag(TaskManagerFragment.TAG);
+            taskResults = (TaskResultsFragment) fragmentManager
+                    .findFragmentByTag(TaskResultsFragment.TAG);
+            if (taskManager == null || taskResults == null) {
+                throw new IllegalStateException("Retained task fragments were not restored");
+            }
         }
+        if (taskResults.checkUpdatesSubject == null) startUpdateCheck();
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        subscribeToTasks();
+    }
+
+    @Override
+    protected void onStop() {
+        unsubscribeFromTasks();
+        super.onStop();
     }
 
     @Override
@@ -57,24 +84,90 @@ public final class MainActivity extends AppCompatActivity implements GalleryNavi
     }
 
     @Override
-    public void requestNotificationPermission() {
-        if (Build.VERSION.SDK_INT < 33 || checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
-                == PackageManager.PERMISSION_GRANTED || notificationPermissionRequestInFlight) return;
-        notificationPermissionRequestInFlight = true;
-        requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS},
-                NOTIFICATION_PERMISSION_REQUEST);
+    public void startSync() {
+        if (taskResults.syncSubject != null
+                && taskResults.syncSubject.getCurrent().status == Status.RUNNING) return;
+        RandomGalleryClient client = ((GalleryApplication) getApplication()).getGalleryClient();
+        taskResults.syncSubject = taskManager.submitWithProgress(
+                new RandomGalleryTasks(client).createSyncTask());
+        Log.d(TAG, "Sync task submitted from user action");
+        syncListener = this::onSyncTaskResult;
+        taskResults.syncSubject.addListener(syncListener);
     }
 
     @Override
-    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions,
-                                           @NonNull int[] grantResults) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-        if (requestCode == NOTIFICATION_PERMISSION_REQUEST) {
-            notificationPermissionRequestInFlight = false;
-            if (grantResults.length > 0 && grantResults[0] != PackageManager.PERMISSION_GRANTED) {
-                Snackbar.make(findViewById(R.id.main_root), R.string.notification_permission_needed,
-                        Snackbar.LENGTH_LONG).show();
+    public void cancelSync() {
+        if (taskResults.syncSubject == null
+                || taskResults.syncSubject.getCurrent().status != Status.RUNNING) return;
+        taskManager.cancel(taskResults.syncSubject);
+        ((GalleryApplication) getApplication()).getSyncState().setCancelled();
+    }
+
+    private void startUpdateCheck() {
+        if (taskResults.checkUpdatesSubject != null
+                && taskResults.checkUpdatesSubject.getCurrent().status == Status.RUNNING) return;
+        RandomGalleryClient client = ((GalleryApplication) getApplication()).getGalleryClient();
+        taskResults.checkUpdatesSubject = taskManager.submit(
+                new RandomGalleryTasks(client).createCheckUpdatesTask());
+        Log.d(TAG, "Update check submitted when app opened");
+    }
+
+    private void subscribeToTasks() {
+        if (taskResults.checkUpdatesSubject != null) {
+            Result<Boolean> current = taskResults.checkUpdatesSubject.getCurrent();
+            if (current.status == Status.RUNNING) {
+                checkListener = this::onCheckTaskResult;
+                taskResults.checkUpdatesSubject.addListener(checkListener);
+                Log.d(TAG, "Update check listener restored after Activity start");
+            } else if (!taskResults.checkResultApplied) {
+                onCheckTaskResult(current);
             }
+        }
+        if (taskResults.syncSubject != null) {
+            syncListener = this::onSyncTaskResult;
+            taskResults.syncSubject.addListener(syncListener);
+            Log.d(TAG, "Sync listener restored after Activity start");
+        }
+    }
+
+    private void unsubscribeFromTasks() {
+        if (taskResults == null) return;
+        if (taskResults.checkUpdatesSubject != null && checkListener != null) {
+            taskResults.checkUpdatesSubject.removeListener(checkListener);
+        }
+        if (taskResults.syncSubject != null && syncListener != null) {
+            taskResults.syncSubject.removeListener(syncListener);
+        }
+        checkListener = null;
+        syncListener = null;
+    }
+
+    private void onCheckTaskResult(Result<Boolean> result) {
+        if (result.status != Status.RUNNING && taskResults.checkResultApplied) return;
+        SyncState state = ((GalleryApplication) getApplication()).getSyncState();
+        if (result.status == Status.RUNNING) state.setChecking();
+        else if (result.status == Status.SUCCESS) {
+            taskResults.checkResultApplied = true;
+            state.setUpdateAvailable(Boolean.TRUE.equals(result.value));
+        } else if (result.status == Status.ERROR) {
+            taskResults.checkResultApplied = true;
+            state.setError();
+        } else if (result.status == Status.CANCELLED) {
+            taskResults.checkResultApplied = true;
+            state.setCancelled();
+        }
+    }
+
+    private void onSyncTaskResult(Result<Boolean> result) {
+        SyncState state = ((GalleryApplication) getApplication()).getSyncState();
+        if (result.status == Status.RUNNING) {
+            state.setProgress(result.progress);
+        } else if (result.status == Status.SUCCESS) {
+            state.setSuccess();
+        } else if (result.status == Status.ERROR) {
+            state.setError();
+        } else if (result.status == Status.CANCELLED) {
+            state.setCancelled();
         }
     }
 }

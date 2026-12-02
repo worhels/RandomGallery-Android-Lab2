@@ -1,0 +1,6 @@
+Проєкт: RandomGallery
+Гілка: lab3
+Дата перевірки: 2026-12-02
+Команда: .\gradlew.bat --no-configuration-cache --max-workers=1 assembleDebug testDebugUnitTest connectedDebugAndroidTest
+Результат: BUILD SUCCESSFUL (exit code 0), 68 actionable tasks; збірка assembleDebug пройшла.
+APK: app\build\outputs\apk\debug\app-debug.apk

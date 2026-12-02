@@ -6,6 +6,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.util.Log;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 
@@ -15,12 +16,11 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import java.util.List;
 import java.util.ArrayList;
+import java.util.List;
 
 import ua.cn.stu.randomgallery.GalleryListener;
 import ua.cn.stu.randomgallery.LocalPhoto;
-import ua.cn.stu.randomgallery.RandomGalleryClient;
 
 public final class GalleryFragment extends Fragment implements GalleryListener, SyncState.Observer {
     private GalleryNavigation navigation;
@@ -31,6 +31,7 @@ public final class GalleryFragment extends Fragment implements GalleryListener, 
     private TextView statusView;
     private TextView progressTextView;
     private ProgressBar progressBar;
+    private TextView refreshButton;
 
     @Override
     public void onAttach(@NonNull Context context) {
@@ -56,6 +57,7 @@ public final class GalleryFragment extends Fragment implements GalleryListener, 
         statusView = view.findViewById(R.id.sync_status);
         progressTextView = view.findViewById(R.id.sync_progress_text);
         progressBar = view.findViewById(R.id.sync_progress);
+        refreshButton = view.findViewById(R.id.button_refresh);
 
         int orientation = getResources().getConfiguration().orientation;
         int columns = orientation == Configuration.ORIENTATION_LANDSCAPE ? 3 : 2;
@@ -63,13 +65,27 @@ public final class GalleryFragment extends Fragment implements GalleryListener, 
         adapter = new GalleryAdapter(requireContext(), columns, (source, photo) ->
                 navigation.openDetails(source, photo.getLocalId()));
         recyclerView.setAdapter(adapter);
-        view.findViewById(R.id.button_refresh).setOnClickListener(button -> {
-            navigation.requestNotificationPermission();
-            SyncService.scheduleUpdate(requireContext());
+        refreshButton.setOnClickListener(button -> {
+            if (application.getSyncState().getSnapshot().status == SyncState.Status.RUNNING) {
+                navigation.cancelSync();
+            } else {
+                navigation.startSync();
+            }
         });
 
         application.getGalleryClient().addListener(this);
+    }
+
+    @Override
+    public void onStart() {
+        super.onStart();
         application.getSyncState().addObserver(this);
+    }
+
+    @Override
+    public void onStop() {
+        application.getSyncState().removeObserver(this);
+        super.onStop();
     }
 
     @Override
@@ -93,11 +109,6 @@ public final class GalleryFragment extends Fragment implements GalleryListener, 
             case UPDATE_AVAILABLE:
                 statusText = R.string.sync_available;
                 break;
-            case SCHEDULED:
-                statusText = !snapshot.hasInternet ? R.string.sync_waiting_for_internet
-                        : !snapshot.unmetered ? R.string.sync_waiting_for_unmetered
-                        : R.string.sync_scheduled;
-                break;
             case RUNNING:
                 statusText = R.string.sync_running;
                 break;
@@ -117,22 +128,24 @@ public final class GalleryFragment extends Fragment implements GalleryListener, 
         statusView.setText(statusText);
         statusView.setTextColor(getResources().getColor(snapshot.status == SyncState.Status.ERROR
                 ? R.color.gallery_error : R.color.gallery_text_secondary, requireContext().getTheme()));
-        boolean visible = snapshot.status == SyncState.Status.SCHEDULED
-                || snapshot.status == SyncState.Status.RUNNING;
+        boolean visible = snapshot.status == SyncState.Status.RUNNING;
         progressBar.setVisibility(visible ? View.VISIBLE : View.GONE);
-        progressBar.setProgress(snapshot.progress);
-        progressBar.setIndeterminate(snapshot.status == SyncState.Status.SCHEDULED);
+        progressBar.setIndeterminate(false);
+        progressBar.setProgress(snapshot.progress, false);
+        Log.d("GallerySyncUi", "status=" + snapshot.status + ", requestedProgress="
+                + snapshot.progress + ", displayedProgress=" + progressBar.getProgress());
         if (snapshot.status == SyncState.Status.RUNNING) {
             progressTextView.setText(getString(R.string.sync_progress_percent, snapshot.progress));
             progressTextView.setVisibility(View.VISIBLE);
-        } else if (snapshot.status == SyncState.Status.SCHEDULED) {
-            progressTextView.setVisibility(View.GONE);
         } else if (snapshot.status == SyncState.Status.SUCCESS) {
             progressTextView.setText(getString(R.string.sync_progress_percent, snapshot.progress));
             progressTextView.setVisibility(View.VISIBLE);
         } else {
             progressTextView.setVisibility(View.GONE);
         }
+        refreshButton.setText(snapshot.status == SyncState.Status.RUNNING
+                ? R.string.gallery_cancel : R.string.gallery_refresh);
+        refreshButton.setEnabled(snapshot.status != SyncState.Status.CHECKING);
     }
 
     private void showEmpty(boolean empty) {
@@ -152,6 +165,7 @@ public final class GalleryFragment extends Fragment implements GalleryListener, 
         statusView = null;
         progressBar = null;
         progressTextView = null;
+        refreshButton = null;
         super.onDestroyView();
     }
 

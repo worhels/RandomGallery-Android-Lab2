@@ -1,0 +1,168 @@
+=== Actual cancel via gallery button ===
+12-02 21:28:20.072 13242 13242 D GalleryTasks: ExecutorService created; worker=random-gallery-task-1
+12-02 21:28:20.073 13242 13242 D GalleryTasks: Update check submitted when app opened
+12-02 21:28:20.075 13242 13266 D GalleryTasks: Task started on random-gallery-task-1
+12-02 21:28:20.075 13242 13266 D GalleryTasks: CheckUpdatesTask started on random-gallery-task-1
+12-02 21:28:20.076 13242 13266 D GalleryTasks: CheckUpdatesTask completed; updatesAvailable=true
+12-02 21:28:20.076 13242 13266 D GalleryTasks: Task completed successfully on random-gallery-task-1
+12-02 21:28:20.181 13242 13242 D GallerySyncUi: status=IDLE, requestedProgress=0, displayedProgress=0
+12-02 21:28:20.182 13242 13242 D GallerySyncUi: status=CHECKING, requestedProgress=0, displayedProgress=0
+12-02 21:28:20.186 13242 13242 D GalleryTasks: Update check listener restored after Activity start
+12-02 21:28:20.206 13242 13242 D GallerySyncUi: status=UPDATE_AVAILABLE, requestedProgress=0, displayedProgress=0
+12-02 21:28:21.496 13242 13242 D GalleryTasks: Sync task submitted from user action
+12-02 21:28:21.496 13242 13266 D GalleryTasks: Task started on random-gallery-task-1
+12-02 21:28:21.496 13242 13266 D GalleryTasks: SyncTask started on random-gallery-task-1
+12-02 21:28:21.496 13242 13242 D GallerySyncUi: status=RUNNING, requestedProgress=0, displayedProgress=0
+12-02 21:28:22.222 13242 13266 D GalleryTasks: SyncTask progress=0% on random-gallery-task-1
+12-02 21:28:22.225 13242 13242 D GallerySyncUi: status=RUNNING, requestedProgress=0, displayedProgress=0
+12-02 21:28:22.644 13242 13242 D GalleryTasks: Cancelling task Future
+12-02 21:28:22.645 13242 13242 D GallerySyncUi: status=CANCELLED, requestedProgress=0, displayedProgress=0
+12-02 21:28:22.645 13242 13242 D GallerySyncUi: status=CANCELLED, requestedProgress=0, displayedProgress=0
+12-02 21:28:22.972 13242 13266 D GalleryTasks: Task completed successfully on random-gallery-task-1
+=== Real sync continued through Activity rotation and completed ===
+12-02 21:28:47.334 13356 13356 D GalleryTasks: ExecutorService created; worker=random-gallery-task-1
+12-02 21:28:47.334 13356 13356 D GalleryTasks: Update check submitted when app opened
+12-02 21:28:47.337 13356 13375 D GalleryTasks: Task started on random-gallery-task-1
+12-02 21:28:47.337 13356 13375 D GalleryTasks: CheckUpdatesTask started on random-gallery-task-1
+12-02 21:28:47.337 13356 13375 D GalleryTasks: CheckUpdatesTask completed; updatesAvailable=true
+12-02 21:28:47.337 13356 13375 D GalleryTasks: Task completed successfully on random-gallery-task-1
+12-02 21:28:47.431 13356 13356 D GallerySyncUi: status=IDLE, requestedProgress=0, displayedProgress=0
+12-02 21:28:47.432 13356 13356 D GallerySyncUi: status=CHECKING, requestedProgress=0, displayedProgress=0
+12-02 21:28:47.435 13356 13356 D GalleryTasks: Update check listener restored after Activity start
+12-02 21:28:47.459 13356 13356 D GallerySyncUi: status=UPDATE_AVAILABLE, requestedProgress=0, displayedProgress=0
+12-02 21:28:48.728 13356 13356 D GalleryTasks: Sync task submitted from user action
+12-02 21:28:48.728 13356 13375 D GalleryTasks: Task started on random-gallery-task-1
+12-02 21:28:48.728 13356 13375 D GalleryTasks: SyncTask started on random-gallery-task-1
+12-02 21:28:48.729 13356 13356 D GallerySyncUi: status=RUNNING, requestedProgress=0, displayedProgress=0
+12-02 21:28:49.391 13356 13375 D GalleryTasks: SyncTask progress=0% on random-gallery-task-1
+12-02 21:28:49.481 13356 13356 D GallerySyncUi: status=RUNNING, requestedProgress=0, displayedProgress=0
+12-02 21:28:49.482 13356 13356 D GallerySyncUi: status=RUNNING, requestedProgress=0, displayedProgress=0
+12-02 21:28:49.482 13356 13356 D GalleryTasks: Sync listener restored after Activity start
+12-02 21:28:49.497 13356 13356 D GallerySyncUi: status=RUNNING, requestedProgress=0, displayedProgress=0
+12-02 21:28:50.399 13356 13375 D GalleryTasks: SyncTask progress=10% on random-gallery-task-1
+12-02 21:28:50.400 13356 13356 D GallerySyncUi: status=RUNNING, requestedProgress=10, displayedProgress=10
+12-02 21:28:50.468 13356 13356 D GallerySyncUi: status=RUNNING, requestedProgress=10, displayedProgress=10
+12-02 21:28:50.468 13356 13356 D GallerySyncUi: status=RUNNING, requestedProgress=10, displayedProgress=10
+12-02 21:28:50.468 13356 13356 D GalleryTasks: Sync listener restored after Activity start
+12-02 21:28:50.884 13356 13375 D GalleryTasks: SyncTask progress=20% on random-gallery-task-1
+12-02 21:28:50.885 13356 13356 D GallerySyncUi: status=RUNNING, requestedProgress=20, displayedProgress=20
+12-02 21:28:51.494 13356 13375 D GalleryTasks: SyncTask progress=30% on random-gallery-task-1
+12-02 21:28:51.495 13356 13356 D GallerySyncUi: status=RUNNING, requestedProgress=30, displayedProgress=30
+12-02 21:28:52.105 13356 13375 D GalleryTasks: SyncTask progress=40% on random-gallery-task-1
+12-02 21:28:52.106 13356 13356 D GallerySyncUi: status=RUNNING, requestedProgress=40, displayedProgress=40
+12-02 21:28:52.636 13356 13375 D GalleryTasks: SyncTask progress=50% on random-gallery-task-1
+12-02 21:28:52.637 13356 13356 D GallerySyncUi: status=RUNNING, requestedProgress=50, displayedProgress=50
+12-02 21:28:53.103 13356 13375 D GalleryTasks: SyncTask progress=60% on random-gallery-task-1
+12-02 21:28:53.103 13356 13356 D GallerySyncUi: status=RUNNING, requestedProgress=60, displayedProgress=60
+12-02 21:28:53.572 13356 13375 D GalleryTasks: SyncTask progress=70% on random-gallery-task-1
+12-02 21:28:53.573 13356 13356 D GallerySyncUi: status=RUNNING, requestedProgress=70, displayedProgress=70
+12-02 21:28:53.938 13356 13375 D GalleryTasks: SyncTask progress=80% on random-gallery-task-1
+12-02 21:28:53.938 13356 13356 D GallerySyncUi: status=RUNNING, requestedProgress=80, displayedProgress=80
+12-02 21:28:54.213 13356 13375 D GalleryTasks: SyncTask progress=90% on random-gallery-task-1
+12-02 21:28:54.214 13356 13356 D GallerySyncUi: status=RUNNING, requestedProgress=90, displayedProgress=90
+12-02 21:28:54.847 13356 13375 D GalleryTasks: SyncTask progress=99% on random-gallery-task-1
+12-02 21:28:54.848 13356 13356 D GallerySyncUi: status=RUNNING, requestedProgress=99, displayedProgress=99
+12-02 21:28:54.888 13356 13375 D GalleryTasks: SyncTask progress=100% on random-gallery-task-1
+12-02 21:28:54.888 13356 13356 D GallerySyncUi: status=RUNNING, requestedProgress=100, displayedProgress=100
+12-02 21:28:54.894 13356 13375 D GalleryTasks: Task completed successfully on random-gallery-task-1
+12-02 21:28:54.939 13356 13356 D GallerySyncUi: status=SUCCESS, requestedProgress=100, displayedProgress=100
+=== No-network error, airplane mode confirmed active default network none ===
+12-02 21:30:30.789 13716 13716 D GalleryTasks: ExecutorService created; worker=random-gallery-task-1
+12-02 21:30:30.790 13716 13716 D GalleryTasks: Update check submitted when app opened
+12-02 21:30:30.791 13716 13736 D GalleryTasks: Task started on random-gallery-task-1
+12-02 21:30:30.791 13716 13736 D GalleryTasks: CheckUpdatesTask started on random-gallery-task-1
+12-02 21:30:30.792 13716 13736 D GalleryTasks: CheckUpdatesTask completed; updatesAvailable=true
+12-02 21:30:30.792 13716 13736 D GalleryTasks: Task completed successfully on random-gallery-task-1
+12-02 21:30:30.926 13716 13716 D GallerySyncUi: status=IDLE, requestedProgress=0, displayedProgress=0
+12-02 21:30:30.927 13716 13716 D GallerySyncUi: status=CHECKING, requestedProgress=0, displayedProgress=0
+12-02 21:30:30.929 13716 13716 D GalleryTasks: Update check listener restored after Activity start
+12-02 21:30:30.948 13716 13716 D GallerySyncUi: status=UPDATE_AVAILABLE, requestedProgress=0, displayedProgress=0
+12-02 21:30:33.162 13716 13716 D GalleryTasks: Sync task submitted from user action
+12-02 21:30:33.162 13716 13736 D GalleryTasks: Task started on random-gallery-task-1
+12-02 21:30:33.162 13716 13736 D GalleryTasks: SyncTask started on random-gallery-task-1
+12-02 21:30:33.163 13716 13716 D GallerySyncUi: status=RUNNING, requestedProgress=0, displayedProgress=0
+12-02 21:30:33.168 13716 13736 E GalleryTasks: Task failed on random-gallery-task-1
+12-02 21:30:33.186 13716 13716 D GallerySyncUi: status=ERROR, requestedProgress=0, displayedProgress=0
+=== Successful update and repeated no-change update ===
+12-02 21:30:30.789 13716 13716 D GalleryTasks: ExecutorService created; worker=random-gallery-task-1
+12-02 21:30:30.790 13716 13716 D GalleryTasks: Update check submitted when app opened
+12-02 21:30:30.791 13716 13736 D GalleryTasks: Task started on random-gallery-task-1
+12-02 21:30:30.791 13716 13736 D GalleryTasks: CheckUpdatesTask started on random-gallery-task-1
+12-02 21:30:30.792 13716 13736 D GalleryTasks: CheckUpdatesTask completed; updatesAvailable=true
+12-02 21:30:30.792 13716 13736 D GalleryTasks: Task completed successfully on random-gallery-task-1
+12-02 21:30:30.926 13716 13716 D GallerySyncUi: status=IDLE, requestedProgress=0, displayedProgress=0
+12-02 21:30:30.927 13716 13716 D GallerySyncUi: status=CHECKING, requestedProgress=0, displayedProgress=0
+12-02 21:30:30.929 13716 13716 D GalleryTasks: Update check listener restored after Activity start
+12-02 21:30:30.948 13716 13716 D GallerySyncUi: status=UPDATE_AVAILABLE, requestedProgress=0, displayedProgress=0
+12-02 21:30:33.162 13716 13716 D GalleryTasks: Sync task submitted from user action
+12-02 21:30:33.162 13716 13736 D GalleryTasks: Task started on random-gallery-task-1
+12-02 21:30:33.162 13716 13736 D GalleryTasks: SyncTask started on random-gallery-task-1
+12-02 21:30:33.163 13716 13716 D GallerySyncUi: status=RUNNING, requestedProgress=0, displayedProgress=0
+12-02 21:30:33.168 13716 13736 E GalleryTasks: Task failed on random-gallery-task-1
+12-02 21:30:33.186 13716 13716 D GallerySyncUi: status=ERROR, requestedProgress=0, displayedProgress=0
+12-02 21:31:29.126 13716 13716 D GalleryTasks: Sync task submitted from user action
+12-02 21:31:29.126 13716 13736 D GalleryTasks: Task started on random-gallery-task-1
+12-02 21:31:29.126 13716 13736 D GalleryTasks: SyncTask started on random-gallery-task-1
+12-02 21:31:29.127 13716 13716 D GallerySyncUi: status=RUNNING, requestedProgress=0, displayedProgress=0
+12-02 21:31:29.761 13716 13736 D GalleryTasks: SyncTask progress=0% on random-gallery-task-1
+12-02 21:31:29.762 13716 13716 D GallerySyncUi: status=RUNNING, requestedProgress=0, displayedProgress=0
+12-02 21:31:30.782 13716 13736 D GalleryTasks: SyncTask progress=10% on random-gallery-task-1
+12-02 21:31:30.782 13716 13716 D GallerySyncUi: status=RUNNING, requestedProgress=10, displayedProgress=10
+12-02 21:31:31.242 13716 13736 D GalleryTasks: SyncTask progress=20% on random-gallery-task-1
+12-02 21:31:31.242 13716 13716 D GallerySyncUi: status=RUNNING, requestedProgress=20, displayedProgress=20
+12-02 21:31:31.762 13716 13736 D GalleryTasks: SyncTask progress=30% on random-gallery-task-1
+12-02 21:31:31.763 13716 13716 D GallerySyncUi: status=RUNNING, requestedProgress=30, displayedProgress=30
+12-02 21:31:32.309 13716 13736 D GalleryTasks: SyncTask progress=40% on random-gallery-task-1
+12-02 21:31:32.310 13716 13716 D GallerySyncUi: status=RUNNING, requestedProgress=40, displayedProgress=40
+12-02 21:31:32.695 13716 13736 D GalleryTasks: SyncTask progress=50% on random-gallery-task-1
+12-02 21:31:32.695 13716 13716 D GallerySyncUi: status=RUNNING, requestedProgress=50, displayedProgress=50
+12-02 21:31:33.018 13716 13736 D GalleryTasks: SyncTask progress=60% on random-gallery-task-1
+12-02 21:31:33.019 13716 13716 D GallerySyncUi: status=RUNNING, requestedProgress=60, displayedProgress=60
+12-02 21:31:33.513 13716 13736 D GalleryTasks: SyncTask progress=70% on random-gallery-task-1
+12-02 21:31:33.513 13716 13716 D GallerySyncUi: status=RUNNING, requestedProgress=70, displayedProgress=70
+12-02 21:31:33.907 13716 13736 D GalleryTasks: SyncTask progress=80% on random-gallery-task-1
+12-02 21:31:33.908 13716 13716 D GallerySyncUi: status=RUNNING, requestedProgress=80, displayedProgress=80
+12-02 21:31:34.569 13716 13736 D GalleryTasks: SyncTask progress=90% on random-gallery-task-1
+12-02 21:31:34.570 13716 13716 D GallerySyncUi: status=RUNNING, requestedProgress=90, displayedProgress=90
+12-02 21:31:35.001 13716 13736 D GalleryTasks: SyncTask progress=99% on random-gallery-task-1
+12-02 21:31:35.001 13716 13716 D GallerySyncUi: status=RUNNING, requestedProgress=99, displayedProgress=99
+12-02 21:31:35.074 13716 13736 D GalleryTasks: SyncTask progress=100% on random-gallery-task-1
+12-02 21:31:35.074 13716 13716 D GallerySyncUi: status=RUNNING, requestedProgress=100, displayedProgress=100
+12-02 21:31:35.079 13716 13736 D GalleryTasks: Task completed successfully on random-gallery-task-1
+12-02 21:31:35.112 13716 13716 D GallerySyncUi: status=SUCCESS, requestedProgress=100, displayedProgress=100
+12-02 21:31:37.843 13716 13716 D GalleryTasks: Sync task submitted from user action
+12-02 21:31:37.843 13716 13736 D GalleryTasks: Task started on random-gallery-task-1
+12-02 21:31:37.844 13716 13736 D GalleryTasks: SyncTask started on random-gallery-task-1
+12-02 21:31:37.844 13716 13716 D GallerySyncUi: status=RUNNING, requestedProgress=0, displayedProgress=0
+12-02 21:31:37.844 13716 13736 D GalleryTasks: Task completed successfully on random-gallery-task-1
+12-02 21:31:37.863 13716 13716 D GallerySyncUi: status=SUCCESS, requestedProgress=100, displayedProgress=100
+12-02 21:35:33.081 14764 14764 D GalleryTasks: Sync task submitted from user action
+12-02 21:35:33.081 14764 14764 D GallerySyncUi: status=RUNNING, requestedProgress=0, displayedProgress=0
+12-02 21:35:33.081 14764 14825 D GalleryTasks: Task started on random-gallery-task-1
+12-02 21:35:33.081 14764 14825 D GalleryTasks: SyncTask started on random-gallery-task-1
+12-02 21:35:33.755 14764 14825 D GalleryTasks: SyncTask progress=0% on random-gallery-task-1
+12-02 21:35:33.756 14764 14764 D GallerySyncUi: status=RUNNING, requestedProgress=0, displayedProgress=0
+12-02 21:35:34.823 14764 14825 D GalleryTasks: SyncTask progress=10% on random-gallery-task-1
+12-02 21:35:34.823 14764 14764 D GallerySyncUi: status=RUNNING, requestedProgress=10, displayedProgress=10
+12-02 21:35:35.335 14764 14825 D GalleryTasks: SyncTask progress=20% on random-gallery-task-1
+12-02 21:35:35.336 14764 14764 D GallerySyncUi: status=RUNNING, requestedProgress=20, displayedProgress=20
+12-02 21:35:35.943 14764 14825 D GalleryTasks: SyncTask progress=30% on random-gallery-task-1
+12-02 21:35:35.943 14764 14764 D GallerySyncUi: status=RUNNING, requestedProgress=30, displayedProgress=30
+12-02 21:35:36.591 14764 14825 D GalleryTasks: SyncTask progress=40% on random-gallery-task-1
+12-02 21:35:36.591 14764 14764 D GallerySyncUi: status=RUNNING, requestedProgress=40, displayedProgress=40
+12-02 21:35:36.973 14764 14825 D GalleryTasks: SyncTask progress=50% on random-gallery-task-1
+12-02 21:35:36.973 14764 14764 D GallerySyncUi: status=RUNNING, requestedProgress=50, displayedProgress=50
+12-02 21:35:37.431 14764 14825 D GalleryTasks: SyncTask progress=60% on random-gallery-task-1
+12-02 21:35:37.433 14764 14764 D GallerySyncUi: status=RUNNING, requestedProgress=60, displayedProgress=60
+12-02 21:35:38.005 14764 14825 D GalleryTasks: SyncTask progress=70% on random-gallery-task-1
+12-02 21:35:38.006 14764 14764 D GallerySyncUi: status=RUNNING, requestedProgress=70, displayedProgress=70
+12-02 21:35:38.655 14764 14825 D GalleryTasks: SyncTask progress=80% on random-gallery-task-1
+12-02 21:35:38.655 14764 14764 D GallerySyncUi: status=RUNNING, requestedProgress=80, displayedProgress=80
+12-02 21:35:39.220 14764 14825 D GalleryTasks: SyncTask progress=90% on random-gallery-task-1
+12-02 21:35:39.220 14764 14764 D GallerySyncUi: status=RUNNING, requestedProgress=90, displayedProgress=90
+12-02 21:35:39.685 14764 14825 D GalleryTasks: SyncTask progress=99% on random-gallery-task-1
+12-02 21:35:39.686 14764 14764 D GallerySyncUi: status=RUNNING, requestedProgress=99, displayedProgress=99
+12-02 21:35:39.720 14764 14825 D GalleryTasks: SyncTask progress=100% on random-gallery-task-1
+12-02 21:35:39.721 14764 14764 D GallerySyncUi: status=RUNNING, requestedProgress=100, displayedProgress=100
+12-02 21:35:39.726 14764 14825 D GalleryTasks: Task completed successfully on random-gallery-task-1
+12-02 21:35:39.730 14764 14764 D GallerySyncUi: status=SUCCESS, requestedProgress=100, displayedProgress=100

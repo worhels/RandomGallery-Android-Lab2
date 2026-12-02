@@ -7,5 +7,7 @@ interface GalleryNavigation {
 
     void back();
 
-    void requestNotificationPermission();
+    void startSync();
+
+    void cancelSync();
 }

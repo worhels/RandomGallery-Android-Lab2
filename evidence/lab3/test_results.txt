@@ -1,0 +1,8 @@
+Проєкт: RandomGallery
+Фінальний прогін: 2026-12-02
+Команда: .\gradlew.bat --no-configuration-cache --max-workers=1 assembleDebug testDebugUnitTest connectedDebugAndroidTest
+Unit tests: 5 passed, 0 failed, 0 skipped.
+Instrumented tests на Medium_Phone_API_37.0: 5 passed, 0 failed, 0 skipped.
+Разом: 10 passed, 0 failed, 0 skipped.
+Підтверджені класи: GalleryNavigationInstrumentedTest (1), GalleryProgressInstrumentedTest (1), GalleryStorageInstrumentedTest (1), PicsumNetworkInstrumentedTest (1), TaskManagerInstrumentedTest (1).
+Додаткові фактичні перевірки: справжня синхронізація 0–100%; відміна кнопкою; помилка без мережі в авіарежимі при Active default network: none; активна синхронізація пережила поворот Activity і завершилася; повторне оновлення без нових фото завершилося без помилки; launcher значок видимий у списку програм.

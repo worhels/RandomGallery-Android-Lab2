@@ -1,0 +1,33 @@
+Tracked changes (status and path):
+M	README.md
+M	app/src/androidTest/java/ua/cn/stu/randomgallery/app/GalleryNavigationInstrumentedTest.java
+M	app/src/androidTest/java/ua/cn/stu/randomgallery/app/GalleryProgressInstrumentedTest.java
+D	app/src/androidTest/java/ua/cn/stu/randomgallery/app/NotificationActionsInstrumentedTest.java
+M	app/src/main/AndroidManifest.xml
+D	app/src/main/java/ua/cn/stu/randomgallery/app/ActionsHandlerService.java
+D	app/src/main/java/ua/cn/stu/randomgallery/app/BootReceiver.java
+D	app/src/main/java/ua/cn/stu/randomgallery/app/GalleryActionReceiver.java
+M	app/src/main/java/ua/cn/stu/randomgallery/app/GalleryApplication.java
+M	app/src/main/java/ua/cn/stu/randomgallery/app/GalleryFragment.java
+M	app/src/main/java/ua/cn/stu/randomgallery/app/GalleryNavigation.java
+M	app/src/main/java/ua/cn/stu/randomgallery/app/MainActivity.java
+D	app/src/main/java/ua/cn/stu/randomgallery/app/NetworkStatus.java
+D	app/src/main/java/ua/cn/stu/randomgallery/app/NotificationHelper.java
+D	app/src/main/java/ua/cn/stu/randomgallery/app/SyncService.java
+M	app/src/main/java/ua/cn/stu/randomgallery/app/SyncState.java
+M	app/src/main/res/values/strings.xml
+Added, not yet tracked:
+app/src/androidTest/java/ua/cn/stu/randomgallery/app/TaskManagerInstrumentedTest.java
+app/src/main/java/ua/cn/stu/randomgallery/app/CancelledException.java
+app/src/main/java/ua/cn/stu/randomgallery/app/CheckUpdatesTask.java
+app/src/main/java/ua/cn/stu/randomgallery/app/ProgressTask.java
+app/src/main/java/ua/cn/stu/randomgallery/app/RandomGalleryTasks.java
+app/src/main/java/ua/cn/stu/randomgallery/app/Result.java
+app/src/main/java/ua/cn/stu/randomgallery/app/Status.java
+app/src/main/java/ua/cn/stu/randomgallery/app/SyncTask.java
+app/src/main/java/ua/cn/stu/randomgallery/app/TaskListener.java
+app/src/main/java/ua/cn/stu/randomgallery/app/TaskManagerFragment.java
+app/src/main/java/ua/cn/stu/randomgallery/app/TaskResultsFragment.java
+app/src/main/java/ua/cn/stu/randomgallery/app/TaskSubject.java
+app/src/main/res/drawable/ic_launcher.xml
+docs/lab3_architecture.md

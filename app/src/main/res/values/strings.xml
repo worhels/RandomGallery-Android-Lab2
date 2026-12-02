@@ -3,6 +3,7 @@
     <string name="app_name">Випадкова галерея</string>
     <string name="gallery_title">Випадкова галерея</string>
     <string name="gallery_refresh">Оновити</string>
+    <string name="gallery_cancel">Скасувати</string>
     <string name="gallery_empty">Фотографій ще немає. Запустіть оновлення, щоб завантажити галерею.</string>
     <string name="gallery_details">Перегляд фотографії</string>
     <string name="gallery_back">Назад</string>

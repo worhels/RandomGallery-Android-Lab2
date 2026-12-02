@@ -2,7 +2,6 @@ package ua.cn.stu.randomgallery.app;
 
 import android.content.pm.ActivityInfo;
 import android.content.res.Configuration;
-import android.os.Build;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 
@@ -20,24 +19,27 @@ import static org.junit.Assert.assertTrue;
 public class GalleryProgressInstrumentedTest {
     @Test
     public void progressTextReflectsSnapshotInPortraitAndLandscapeAndCompletesAtOneHundred() {
-        if (Build.VERSION.SDK_INT >= 33) {
-            InstrumentationRegistry.getInstrumentation().getUiAutomation().grantRuntimePermission(
-                    InstrumentationRegistry.getInstrumentation().getTargetContext().getPackageName(),
-                    android.Manifest.permission.POST_NOTIFICATIONS);
-        }
         GalleryApplication application = (GalleryApplication) InstrumentationRegistry.getInstrumentation()
                 .getTargetContext().getApplicationContext();
         try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.class)) {
-            application.getSyncState().setScheduled(false, false);
+            scenario.onActivity(activity -> {
+                TaskResultsFragment results = (TaskResultsFragment) activity.getSupportFragmentManager()
+                        .findFragmentByTag(TaskResultsFragment.TAG);
+                TaskManagerFragment manager = (TaskManagerFragment) activity.getSupportFragmentManager()
+                        .findFragmentByTag(TaskManagerFragment.TAG);
+                if (results.checkUpdatesSubject != null) manager.cancel(results.checkUpdatesSubject);
+            });
+            InstrumentationRegistry.getInstrumentation().waitForIdleSync();
+            application.getSyncState().setChecking();
             InstrumentationRegistry.getInstrumentation().waitForIdleSync();
             scenario.onActivity(activity -> {
                 TextView progressText = activity.findViewById(R.id.sync_progress_text);
                 TextView statusText = activity.findViewById(R.id.sync_status);
                 ProgressBar progressBar = activity.findViewById(R.id.sync_progress);
-                assertEquals(activity.getString(R.string.sync_waiting_for_internet), statusText.getText().toString());
-                assertTrue("A scheduled job should be indeterminate while waiting", progressBar.isIndeterminate());
-                assertTrue("Waiting state must not invent a percentage",
+                assertEquals(activity.getString(R.string.sync_checking), statusText.getText().toString());
+                assertTrue("Checking updates must not invent a percentage",
                         progressText.getVisibility() == android.view.View.GONE);
+                assertEquals(android.view.View.GONE, progressBar.getVisibility());
             });
             application.getSyncState().setRunning();
             application.getSyncState().setProgress(37);

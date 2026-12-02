@@ -9,7 +9,7 @@ import java.util.List;
 
 public final class SyncState {
     public enum Status {
-        IDLE, CHECKING, UPDATE_AVAILABLE, SCHEDULED, RUNNING, SUCCESS, ERROR, CANCELLED
+        IDLE, CHECKING, UPDATE_AVAILABLE, RUNNING, SUCCESS, ERROR, CANCELLED
     }
 
     public interface Observer {
@@ -20,21 +20,16 @@ public final class SyncState {
         public final Status status;
         public final int progress;
         public final boolean updatesAvailable;
-        public final boolean hasInternet;
-        public final boolean unmetered;
 
-        Snapshot(Status status, int progress, boolean updatesAvailable,
-                 boolean hasInternet, boolean unmetered) {
+        Snapshot(Status status, int progress, boolean updatesAvailable) {
             this.status = status;
             this.progress = progress;
             this.updatesAvailable = updatesAvailable;
-            this.hasInternet = hasInternet;
-            this.unmetered = unmetered;
         }
     }
 
     private final List<WeakReference<Observer>> observers = new ArrayList<>();
-    private volatile Snapshot current = new Snapshot(Status.IDLE, 0, false, false, false);
+    private volatile Snapshot current = new Snapshot(Status.IDLE, 0, false);
 
     public Snapshot getSnapshot() {
         return current;
@@ -53,47 +48,35 @@ public final class SyncState {
     }
 
     public void setChecking() {
-        update(Status.CHECKING, 0, current.updatesAvailable, current.hasInternet, current.unmetered);
+        update(Status.CHECKING, 0, current.updatesAvailable);
     }
 
     public void setUpdateAvailable(boolean available) {
-        update(available ? Status.UPDATE_AVAILABLE : Status.IDLE, 0, available,
-                current.hasInternet, current.unmetered);
-    }
-
-    public void setScheduled(boolean hasInternet, boolean unmetered) {
-        update(Status.SCHEDULED, 0, current.updatesAvailable, hasInternet, unmetered);
+        update(available ? Status.UPDATE_AVAILABLE : Status.IDLE, 0, available);
     }
 
     public void setRunning() {
-        update(Status.RUNNING, 0, true, current.hasInternet, current.unmetered);
+        update(Status.RUNNING, current.progress, current.updatesAvailable);
     }
 
     public void setProgress(int progress) {
-        update(Status.RUNNING, Math.max(0, Math.min(100, progress)), true,
-                current.hasInternet, current.unmetered);
+        update(Status.RUNNING, Math.max(0, Math.min(100, progress)), current.updatesAvailable);
     }
 
     public void setSuccess() {
-        update(Status.SUCCESS, 100, false, current.hasInternet, current.unmetered);
+        update(Status.SUCCESS, 100, false);
     }
 
     public void setError() {
-        update(Status.ERROR, 0, current.updatesAvailable, current.hasInternet, current.unmetered);
+        update(Status.ERROR, 0, current.updatesAvailable);
     }
 
     public void setCancelled() {
-        update(Status.CANCELLED, 0, current.updatesAvailable, current.hasInternet, current.unmetered);
+        update(Status.CANCELLED, 0, current.updatesAvailable);
     }
 
-    public void updateNetworkStatus(boolean hasInternet, boolean unmetered) {
-        Snapshot snapshot = current;
-        update(snapshot.status, snapshot.progress, snapshot.updatesAvailable, hasInternet, unmetered);
-    }
-
-    private void update(Status status, int progress, boolean updatesAvailable,
-                        boolean hasInternet, boolean unmetered) {
-        Snapshot next = new Snapshot(status, progress, updatesAvailable, hasInternet, unmetered);
+    private void update(Status status, int progress, boolean updatesAvailable) {
+        Snapshot next = new Snapshot(status, progress, updatesAvailable);
         MainThreadHandler.run(() -> {
             current = next;
             Iterator<WeakReference<Observer>> iterator = observers.iterator();
